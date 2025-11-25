@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Multi-Funcional</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="tabs">
+        <button class="tab-button active" onclick="openTab(event, 'standard')">Estándar</button>
+        <button class="tab-button" onclick="openTab(event, 'roman')">Romanos</button>
+        <button class="tab-button" onclick="openTab(event, 'algebra')">Álgebra</button>
+    </div>
+
+    <div id="standard" class="tab-content active">
+        <h3>Calculadora Estándar</h3>
+        <div class="calculator">
+            <div id="display-standard" class="display">0</div>
+            <div class="buttons">
+                <button class="btn clear" onclick="clearDisplay('standard')">C</button>
+                <button class="btn operator function-btn" onclick="changeSign('standard')">±</button>
+                <button class="btn operator function-btn" onclick="calculatePercentage('standard')">%</button>
+                <button class="btn operator" onclick="appendToDisplay('standard', '/')">/</button>
+
+                <button class="btn number" onclick="appendToDisplay('standard', '7')">7</button>
+                <button class="btn number" onclick="appendToDisplay('standard', '8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('standard', '9')">9</button>
+                <button class="btn operator" onclick="appendToDisplay('standard', '*')">×</button>
+
+                <button class="btn number" onclick="appendToDisplay('standard', '4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('standard', '5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('standard', '6')">6</button>
+                <button class="btn operator" onclick="appendToDisplay('standard', '-')">-</button>
+
+                <button class="btn number" onclick="appendToDisplay('standard', '1')">1</button>
+                <button class="btn number" onclick="appendToDisplay('standard', '2')">2</button>
+                <button class="btn number" onclick="appendToDisplay('standard', '3')">3</button>
+                <button class="btn operator" onclick="appendToDisplay('standard', '+')">+</button>
+
+                <button class="btn number zero-btn" onclick="appendToDisplay('standard', '0')">0</button>
+                <button class="btn decimal" onclick="appendToDisplay('standard', '.')">.</button>
+                <button class="btn equals" onclick="calculate('standard')">=</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="roman" class="tab-content">
+        <h3>Conversor Números Romanos</h3>
+        <div class="roman-converter-panel">
+            <label for="arabicInput">Número Arábigo:</label>
+            <input type="number" id="arabicInput" placeholder="Ej: 1994" min="1" max="3999">
+            <button onclick="convertArabicToRoman()">Convertir a Romano</button>
+            <div id="romanResult" class="conversion-result"></div>
+
+            <label for="romanInput">Número Romano:</label>
+            <input type="text" id="romanInput" placeholder="Ej: MCMXCIV" onkeyup="this.value = this.value.toUpperCase();">
+            <button onclick="convertRomanToArabic()">Convertir a Arábigo</button>
+            <div id="arabicResult" class="conversion-result"></div>
+        </div>
+
+        <div class="roman-info">
+            <h4>Símbolos y Reglas de los Números Romanos</h4>
+            <p>El sistema romano utiliza siete letras del alfabeto latino:</p>
+            
+            <table class="roman-table">
+                <thead>
+                    <tr><th>Símbolo</th><th>Valor Numérico</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>I</td><td>1</td></tr>
+                    <tr><td>V</td><td>5</td></tr>
+                    <tr><td>X</td><td>10</td></tr>
+                    <tr><td>L</td><td>50</td></tr>
+                    <tr><td>C</td><td>100</td></tr>
+                    <tr><td>D</td><td>500</td></tr>
+                    <tr><td>M</td><td>1000</td></tr>
+                </tbody>
+            </table>
+            
+            <h4>Reglas Básicas</h4>
+            <ul class="rules-list">
+                <li>**Suma:** Un símbolo seguido por uno de igual o menor valor, suma. (Ej: VI = 6, XXVII = 27).</li>
+                <li>**Resta:** I, X, C restan al valor a su derecha si es mayor (IV=4, XL=40, CD=400).</li>
+                <li>**Repetición:** I, X, C, M se repiten hasta 3 veces. V, L, D no se repiten.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="algebra" class="tab-content">
+        <h3>Calculadora de Expresiones (Álgebra Simple)</h3>
+        <div class="calculator algebra-calc">
+            <div id="display-algebra" class="display">0</div>
+            <div class="buttons">
+                <button class="btn clear" onclick="clearDisplay('algebra')">C</button>
+                <button class="btn operator" onclick="appendToDisplay('algebra', '(')">(</button>
+                <button class="btn operator" onclick="appendToDisplay('algebra', ')')">)</button>
+                <button class="btn operator" onclick="appendToDisplay('algebra', '^')">^</button> <button class="btn number" onclick="appendToDisplay('algebra', '7')">7</button>
+                <button class="btn number" onclick="appendToDisplay('algebra', '8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('algebra', '9')">9</button>
+                <button class="btn operator" onclick="appendToDisplay('algebra', '/')">/</button>
+
+                <button class="btn number" onclick="appendToDisplay('algebra', '4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('algebra', '5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('algebra', '6')">6</button>
+                <button class="btn operator" onclick="appendToDisplay('algebra', '*')">×</button>
+
+                <button class="btn number" onclick="appendToDisplay('algebra', '1')">1</button>
+                <button class="btn number" onclick="appendToDisplay('algebra', '2')">2</button>
+                <button class="btn number" onclick="appendToDisplay('algebra', '3')">3</button>
+                <button class="btn operator" onclick="appendToDisplay('algebra', '-')">-</button>
+
+                <button class="btn number zero-btn" onclick="appendToDisplay('algebra', '0')">0</button>
+                <button class="btn decimal" onclick="appendToDisplay('algebra', '.')">.</button>
+                <button class="btn equals" onclick="calculate('algebra')">=</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

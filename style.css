@@ -1,0 +1,283 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #1a1a1a; /* FONDO NEGRO */
+    color: #eee; /* Texto claro */
+}
+
+.main-container {
+    background-color: #2c2c2c; /* Fondo más claro para el contenedor principal */
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    width: 90%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Estilos de las pestañas */
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+    width: 100%;
+    border-bottom: 2px solid #555;
+}
+
+.tab-button {
+    background-color: #444;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-size: 1.1em;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+    outline: none;
+    margin: 0 2px;
+}
+
+.tab-button:hover {
+    background-color: #666;
+}
+
+.tab-button.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+/* Contenido de las pestañas */
+.tab-content {
+    display: none;
+    width: 100%;
+    padding-top: 20px;
+}
+
+.tab-content.active {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos internos se envuelvan */
+    justify-content: center;
+    gap: 30px;
+}
+
+/* ESTILOS DE LA CALCULADORA */
+.calculator {
+    background-color: #1e1e1e; /* Fondo oscuro */
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.calculator h3, .roman-converter-panel h3, .roman-info h3 {
+    color: #007bff; /* Azul vibrante para títulos */
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.6em;
+}
+
+.display {
+    width: 100%;
+    height: 70px;
+    background-color: #3a3a3a;
+    color: white;
+    font-size: 2.5em;
+    text-align: right;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    border: none;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    overflow: hidden; 
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.btn {
+    padding: 18px 10px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.1s;
+    font-weight: bold;
+    color: white; /* Color de texto por defecto para botones */
+}
+
+.number, .decimal {
+    background-color: #555;
+}
+
+.number:hover, .decimal:hover {
+    background-color: #777;
+}
+
+.operator {
+    background-color: #ff9800; /* Naranja */
+}
+.operator:hover {
+    background-color: #e68900;
+}
+
+.function-btn {
+    background-color: #a8a8a8; /* Gris claro */
+    color: #333;
+}
+.function-btn:hover {
+    background-color: #bfbfbf;
+}
+
+.clear {
+    background-color: #f44336; /* Rojo */
+}
+.clear:hover {
+    background-color: #da372d;
+}
+
+.equals {
+    background-color: #4CAF50; /* Verde */
+}
+.equals:hover {
+    background-color: #43a047;
+}
+.zero-btn {
+    grid-column: span 2; 
+}
+
+/* ESTILOS DE LA SECCIÓN ROMANOS */
+.roman-converter-panel {
+    background-color: #1e1e1e;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+    width: 350px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.roman-converter-panel label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+    color: #bbb;
+}
+
+.roman-converter-panel input[type="number"],
+.roman-converter-panel input[type="text"] {
+    width: calc(100% - 20px);
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background-color: #3a3a3a;
+    color: white;
+    font-size: 1em;
+    outline: none;
+}
+
+.roman-converter-panel button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s;
+    width: calc(100% - 20px);
+    margin-bottom: 15px;
+}
+.roman-converter-panel button:hover {
+    background-color: #0056b3;
+}
+
+.conversion-result {
+    min-height: 40px;
+    background-color: #3a3a3a;
+    color: #00ff00; /* Verde para resultados */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+.roman-info {
+    background-color: #1e1e1e;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+    max-width: 450px;
+    text-align: left;
+}
+
+.roman-info h4 {
+    color: #ff9800;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.roman-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.roman-table th, .roman-table td {
+    border: 1px solid #555;
+    padding: 10px;
+    text-align: center;
+    color: #eee;
+}
+
+.roman-table thead {
+    background-color: #3a3a3a;
+}
+
+.rules-list {
+    list-style-type: none; 
+    padding-left: 0;
+    color: #ccc;
+}
+
+.rules-list li {
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.4;
+}
+
+.rules-list li:before {
+    content: "•"; 
+    color: #ff9800;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* Estilos para la calculadora de Álgebra */
+.algebra-calc .btn.operator {
+    background-color: #6a1b9a; /* Morado para operadores de álgebra */
+}
+.algebra-calc .btn.operator:hover {
+    background-color: #4a148c;
+}
